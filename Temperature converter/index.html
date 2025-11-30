@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+       
+</head>
+<body>
+    <div class="container">
+        <h1>Temperature Converter</h1>
+        <input type="number" id="tempInput" placeholder="Enter temperature" required>
+        <select id="inputUnit">
+            <option value="celsius">Celsius (°C)</option>
+            <option value="fahrenheit">Fahrenheit (°F)</option>
+            <option value="kelvin">Kelvin (K)</option>
+        </select>
+        <br>
+        <button onclick="convert()">Convert</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function convert() {
+            const temp = parseFloat(document.getElementById('tempInput').value);
+            const inputUnit = document.getElementById('inputUnit').value;
+
+            if (isNaN(temp)) {
+                document.getElementById('result').innerText = 'Please enter a valid number.';
+                return;
+            }
+
+            
+            let celsius;
+            switch (inputUnit) {
+                case 'celsius':
+                    celsius = temp;
+                    break;
+                case 'fahrenheit':
+                    celsius = (temp - 32) * 5 / 9;
+                    break;
+                case 'kelvin':
+                    celsius = temp - 273.15;
+                    break;
+            }
+
+            
+            const fahrenheit = (celsius * 9 / 5) + 32;
+            const kelvin = celsius + 273.15;
+
+           
+            let resultText = '';
+            if (inputUnit !== 'celsius') resultText += `<div>Celsius: ${celsius.toFixed(2)} °C</div>`;
+            if (inputUnit !== 'fahrenheit') resultText += `<div>Fahrenheit: ${fahrenheit.toFixed(2)} °F</div>`;
+            if (inputUnit !== 'kelvin') resultText += `<div>Kelvin: ${kelvin.toFixed(2)} K</div>`;
+
+            document.getElementById('result').innerHTML = resultText;
+        }
+    </script>
+</body>
+</html>
